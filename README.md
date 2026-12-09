@@ -21,7 +21,7 @@ let janay = Engineer {
     base:      "IIIT Naya Raipur, B.Tech CSE (2024 - 2028)",
     focus:     ["OS internals", "parallel C++ / Rust", "low-latency", "performance"],
     research:  "Parallel optimization @ IIT Madras",
-    building:  "lock-free ring buffers in C++",
+    building:  "a NASDAQ ITCH order book over my own MPMC queue",
     open_to:   "systems / HPC / low-latency internships",
 };
 ```
@@ -36,6 +36,7 @@ let janay = Engineer {
     <td align="center"><h2>1M+</h2>customer-scale instances<br/>benchmarked against a<br/>state-of-the-art solver</td>
     <td align="center"><h2>27%</h2>faster on the best case,<br/>with lower cost</td>
     <td align="center"><h2>9</h2>critical concurrency &amp;<br/>memory bugs fixed in a<br/>parallel C++ codebase</td>
+    <td align="center"><h2>368M</h2>NASDAQ messages replayed,<br/>each checked against an<br/>independent order book</td>
   </tr>
 </table>
 </div>
@@ -46,9 +47,11 @@ let janay = Engineer {
 
 | Project | Overview |
 |---|---|
+| **[itch-book](https://github.com/Janay05/itch-book)** | C++20 order book that rebuilds every NASDAQ stock's book from a full day of real ITCH 5.0 data (368M messages), verified against an independent reference after every message. 15M messages/s on one core, 50–60M with six book threads. |
+| **[Lock-Free-MPMC-Ring-Buffer](https://github.com/Janay05/Lock-Free-MPMC-Ring-Buffer)** | Header-only C++20 bounded MPMC queue (Vyukov design, mutex-free but not strictly lock-free), benchmarked against rigtorp and moodycamel; it carries the order book's messages between threads. |
 | **[cvrp-research](https://github.com/Janay05/cvrp-research)** | Research at IIT Madras on parallel vehicle-routing solvers: head-to-head benchmarking against a state-of-the-art solver, new local-search operators, and independent verification tooling. |
 | **[parMDS](https://github.com/Janay05/parMDS)** | Performance and correctness work on a large parallel OpenMP codebase: concurrency bugs, memory bugs and output-preserving optimizations. |
-| **[Tlb-simulator](https://github.com/Janay05/Tlb-simulator)** | Cycle-accurate TLB hierarchy simulator in Rust, modelling address translation and huge-page promotion. |
+| **[Tlb-simulator](https://github.com/Janay05/Tlb-simulator)** | Trace-driven multi-core TLB simulator in Rust (ASIDs, shootdowns, huge-page promotion) replaying real program traces, with a real-hardware check of its huge-page predictions. |
 
 ---
 
@@ -71,7 +74,7 @@ let janay = Engineer {
 
 ## 🔭 Currently on patrol
 
-- 🔒 Building **lock-free ring buffers** (SPSC / MPMC) in C++
+- 📈 Replaying real **market data** through my C++ order book and queue
 - 🧠 Going deeper into **OS internals** and **low-latency design**
 - 📚 Studying how hardware behaves under parallel load
 
